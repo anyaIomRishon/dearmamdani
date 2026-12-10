@@ -16,7 +16,7 @@ Run:  python3 build.py
   Files starting with "_" are skipped (content/letters/_template.html is the starting point for new letters).
 Set PREVIEW = False at launch to remove the preview banner and let search engines index the site.
 """
-import html, pathlib, re, datetime
+import html, json, pathlib, re, datetime
 
 PREVIEW = False
 SITE = "Dear Mamdani"
@@ -24,6 +24,13 @@ TAGLINE = "Weekly letters and a monthly scorecard from New Yorkers"
 SUBSTACK = "https://dearmamdani.substack.com"
 PERSONAL = "https://wethemiddle.substack.com"
 ROOT = pathlib.Path(__file__).parent
+BASE = "https://dearmamdani.nyc/"
+AUTHOR = "Anya Levitov"
+X_HANDLE = "@dearmamdani"
+DEFAULT_IMAGE = "assets/photos/wordmark.png"
+# Visitor counting with GoatCounter (free, no cookies, no consent banner). Put the site code from
+# goatcounter.com here, e.g. "dearmamdani" for https://dearmamdani.goatcounter.com. Empty = off.
+GOATCOUNTER = ""
 NAV = [("agenda.html", "Our agenda"), ("letters/index.html", "Letters"), ("scorecard.html", "Scorecard"),
        ("take-action.html", "Take action"), ("get-in-touch.html", "Get in touch"), ("about.html", "About")]
 
@@ -45,7 +52,14 @@ def page_head(body):
         return body
     return f'<header class="page-head">{m.group(1)}</header>' + body[m.end():]
 
-def page(title, body, path, description="", extra_head="", scripts=""):
+def json_ld(data):
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+PUBLISHER = {"@type": "Organization", "name": SITE, "url": BASE,
+             "logo": {"@type": "ImageObject", "url": BASE + DEFAULT_IMAGE},
+             "sameAs": [SUBSTACK, "https://x.com/dearmamdani"]}
+
+def page(title, body, path, description="", extra_head="", scripts="", image="", og_type="website", ld=None):
     body = page_head(body)
     depth = path.count("/")
     rel = "../" * depth
@@ -55,13 +69,30 @@ def page(title, body, path, description="", extra_head="", scripts=""):
     banner = '<div class="preview">Preview — this site is not launched yet. Figures and wording may change.</div>' if PREVIEW else ""
     full_title = SITE if title == SITE else f"{title} · {SITE}"
     year = datetime.date.today().year
+    url = BASE + ("" if path == "index.html" else path)
+    desc = html.escape(description or TAGLINE)
+    img = BASE + (image or DEFAULT_IMAGE)
+    card = "summary_large_image" if image else "summary"
+    seo = (f'<link rel="canonical" href="{url}">\n'
+           f'<link rel="alternate" type="application/rss+xml" title="{SITE} letters" href="{BASE}feed.xml">\n'
+           f'<meta property="og:site_name" content="{SITE}">\n<meta property="og:type" content="{og_type}">\n'
+           f'<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{desc}">\n'
+           f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{img}">\n'
+           f'<meta name="twitter:card" content="{card}">\n<meta name="twitter:site" content="{X_HANDLE}">\n'
+           f'<meta name="twitter:title" content="{html.escape(title)}">\n<meta name="twitter:description" content="{desc}">\n'
+           f'<meta name="twitter:image" content="{img}">')
+    if ld:
+        seo += "\n" + json_ld(ld)
+    if GOATCOUNTER and not PREVIEW:
+        scripts += f'\n<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
     return f"""<!doctype html>
 <html lang="en" data-root="{rel}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(full_title)}</title>
-<meta name="description" content="{html.escape(description or TAGLINE)}">
+<meta name="description" content="{desc}">
+{seo}
 {robots}
 <link rel="stylesheet" href="{rel}assets/site.css">
 {extra_head}
@@ -98,12 +129,20 @@ def build():
             sign = f'<aside class="do"><h2>Sign the letter</h2><p>Add your name to this letter. We deliver it to the Mayor\'s office with the number of New Yorkers who signed.</p><a class="btn" href="{html.escape(meta["sign"])}">Sign the letter</a></aside>'
         date = datetime.date.fromisoformat(meta.get("date", "2026-01-01")).strftime("%B %-d, %Y")
         head = f'<p class="eyebrow">{html.escape(meta.get("topics", "Letter"))} · {date}</p><h1>{html.escape(meta.get("title", slug))}</h1>'
-        extra = ""
         if meta.get("image"):
             cap = f'<figcaption>{html.escape(meta["credit"])}</figcaption>' if meta.get("credit") else ""
             head += f'<figure class="letter-photo"><img src="../{meta["image"]}" alt="{html.escape(meta.get("alt", ""))}">{cap}</figure>'
-            extra = f'<meta property="og:image" content="https://dearmamdani.nyc/{meta["image"]}">'
-        out = page(meta.get("title", slug), f'<article class="letter">{head}{body}{sign}</article>', f"letters/{slug}.html", meta.get("summary", ""), extra_head=extra)
+        iso = meta.get("date", "2026-01-01")
+        extra = (f'<meta property="article:published_time" content="{iso}">\n<meta name="author" content="{AUTHOR}">')
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": meta.get("title", slug),
+              "description": meta.get("summary", ""), "datePublished": iso, "dateModified": iso,
+              "url": f"{BASE}letters/{slug}.html", "mainEntityOfPage": f"{BASE}letters/{slug}.html",
+              "image": BASE + (meta.get("image") or DEFAULT_IMAGE), "inLanguage": "en",
+              "articleSection": meta.get("topics", ""), "keywords": meta.get("topics", ""),
+              "about": [{"@type": "Place", "name": "New York City"}, {"@type": "Person", "name": "Zohran Mamdani"}],
+              "author": {"@type": "Person", "name": AUTHOR, "url": f"{BASE}about.html"}, "publisher": PUBLISHER}
+        out = page(meta.get("title", slug), f'<article class="letter">{head}{body}{sign}</article>', f"letters/{slug}.html",
+                   meta.get("summary", ""), extra_head=extra, image=meta.get("image", ""), og_type="article", ld=ld)
         (ROOT / "letters" / f"{slug}.html").write_text(out)
     letters.sort(key=lambda m: (m.get("date", ""), int(m.get("order", "0") or 0)), reverse=True)
 
@@ -127,14 +166,46 @@ def build():
         if meta.get("reps") == "yes":
             scripts += '<script src="{rel}assets/reps.js" defer></script>'
         name = f.stem + ".html"
-        (ROOT / name).write_text(page(meta.get("title", SITE), body, name, meta.get("description", ""), scripts=scripts))
+        ld = None
+        if f.stem == "index":
+            ld = {"@context": "https://schema.org", "@graph": [
+                dict(PUBLISHER, **{"@id": BASE + "#org", "description": meta.get("description", TAGLINE),
+                                   "founder": {"@type": "Person", "name": AUTHOR}}),
+                {"@type": "WebSite", "name": SITE, "url": BASE, "publisher": {"@id": BASE + "#org"}, "inLanguage": "en"}]}
+        (ROOT / name).write_text(page(meta.get("title", SITE), body, name, meta.get("description", ""), scripts=scripts, ld=ld))
 
-    base = "https://dearmamdani.nyc/"
-    urls = [""] + [f.stem + ".html" for f in sorted((ROOT / "content" / "pages").glob("*.html")) if f.stem != "index"]
-    urls += ["letters/index.html"] + [f'letters/{m["slug"]}.html' for m in letters]
+    base = BASE
+    newest = letters[0]["date"] if letters else datetime.date.today().isoformat()
+    urls = [("", newest)] + [(f.stem + ".html", None) for f in sorted((ROOT / "content" / "pages").glob("*.html")) if f.stem != "index"]
+    urls += [("letters/index.html", newest)] + [(f'letters/{m["slug"]}.html', m.get("date")) for m in letters]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+        + "".join(f"  <url><loc>{base}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls) + "</urlset>\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
+
+    # RSS feed of letters, for feed readers and aggregators.
+    def rfc822(d):
+        return datetime.datetime.combine(datetime.date.fromisoformat(d), datetime.time(12)).strftime("%a, %d %b %Y %H:%M:%S -0500")
+    items = "".join(
+        f"<item><title>{html.escape(m.get('title', ''))}</title><link>{base}letters/{m['slug']}.html</link>"
+        f"<guid>{base}letters/{m['slug']}.html</guid><pubDate>{rfc822(m['date'])}</pubDate>"
+        f"<description>{html.escape(m.get('summary', ''))}</description></item>\n" for m in letters)
+    (ROOT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n<title>{SITE}</title><link>{base}</link>'
+        f"<description>{html.escape(TAGLINE)}</description><language>en-us</language>\n{items}</channel></rss>\n")
+
+    # llms.txt: a plain-language map of the site for AI assistants and answer engines.
+    lines = [f"# {SITE}", "",
+             f"> Independent, data-driven letters to New York City Mayor Zohran Mamdani, written by {AUTHOR}, grading City Hall on housing, schools, "
+             "public safety and transit, plus a monthly scorecard built from public data. Not affiliated with the Mayor, his campaign or City Hall. "
+             "Every figure cites its public source.", "",
+             "## Letters (newest first)", ""]
+    lines += [f"- [{m.get('title', '')}]({base}letters/{m['slug']}.html) ({m.get('date', '')}; {m.get('topics', '')}): {m.get('summary', '')}" for m in letters]
+    lines += ["", "## About the project", "",
+              f"- [Our agenda]({base}agenda.html): what Dear Mamdani is asking City Hall for",
+              f"- [Scorecard]({base}scorecard.html): monthly measures of rents, jobs, safety, transit, schools and lawsuit costs; data in {base}data/scorecard.json",
+              f"- [About]({base}about.html): who runs the project, methods and corrections",
+              f"- [Take action]({base}take-action.html): petitions, hearings and how to reach your representatives", "",
+              "## Elsewhere", "", f"- [Newsletter on Substack]({SUBSTACK})", "- [X: @dearmamdani](https://x.com/dearmamdani)", ""]
+    (ROOT / "llms.txt").write_text("\n".join(lines))
     print("built", len(letters), "letters")
 
 if __name__ == "__main__":
