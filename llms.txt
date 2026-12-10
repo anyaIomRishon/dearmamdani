@@ -1,0 +1,27 @@
+# Dear Mamdani
+
+> Independent, data-driven letters to New York City Mayor Zohran Mamdani, written by Anya Levitov, grading City Hall on housing, schools, public safety and transit, plus a monthly scorecard built from public data. Not affiliated with the Mayor, his campaign or City Hall. Every figure cites its public source.
+
+## Letters (newest first)
+
+- [Focus on safety, stop waging class war](https://dearmamdani.nyc/letters/focus-on-safety.html) (2026-12-08; Safety): Jacky Liang was beaten to death on the D train by three teenagers. More than half of New Yorkers arraigned on violent felonies already had an open case or a prior conviction, and more of them are walking out without bail.
+- [Good Cause Eviction isn't working as intended](https://dearmamdani.nyc/letters/good-cause-condo-loophole.html) (2026-12-02; Housing): Good Cause Eviction was sold as protection from big landlords. Many of the city's largest are exempt, because their rental towers are legally condos.
+- [What happened to Black and Latino students at the specialized high schools?](https://dearmamdani.nyc/letters/specialized-schools-what-happened.html) (2026-11-24; Schools): In 1975, 12% of Stuyvesant's students were Black. This year, 3 Black students were offered seats. The test has been around since 1971. What changed was the city.
+- [Destroying small businesses: a perfectly predictable unintended consequence](https://dearmamdani.nyc/letters/delivery-protection-act.html) (2026-11-20; Jobs, Small business): The Delivery Protection Act is sold as a fight against Amazon. Amazon will be fine. Its local delivery contractors will close, fewer people will get to work, and New Yorkers will pay the bill. We know because it already happened.
+- [COPA solves nothing for tenants in failing buildings](https://dearmamdani.nyc/letters/copa.html) (2026-11-12; Housing): Nonprofits can already buy distressed buildings, and owners are eager to sell. What's missing is money for repairs, and COPA provides none.
+- [You'll save the horses. What about the drivers?](https://dearmamdani.nyc/letters/robotaxis.html) (2026-11-12; Transportation, Safety): The Mayor is ending horse carriages to protect animals from dangerous work. Taxi drivers are dying on the job, and a safer option is being kept off our streets.
+- [Restore 421-a and build an integrated city](https://dearmamdani.nyc/letters/restore-421a.html) (2026-11-12; Housing): Bloomberg's 421-a abatement put affordable apartments inside luxury towers in the city's best neighborhoods. Its replacement is building small and building elsewhere. Ask Albany to bring it back.
+- [Grade the work. Tell parents the truth.](https://dearmamdani.nyc/letters/grade-the-work.html) (2026-11-12; Schools): Nikole Hannah-Jones found her daughter’s wrong answers marked correct and blamed segregation and lack of funding. Schools that serve poor children well prove otherwise.
+- [Stop shooting the messenger](https://dearmamdani.nyc/letters/stop-shooting-the-messenger.html) (2026-11-12; Schools): Two Council members want to weaken the SHSAT. The test is not what is broken. It is the only part of the system honest enough to tell us that something is.
+
+## About the project
+
+- [Our agenda](https://dearmamdani.nyc/agenda.html): what Dear Mamdani is asking City Hall for
+- [Scorecard](https://dearmamdani.nyc/scorecard.html): monthly measures of rents, jobs, safety, transit, schools and lawsuit costs; data in https://dearmamdani.nyc/data/scorecard.json
+- [About](https://dearmamdani.nyc/about.html): who runs the project, methods and corrections
+- [Take action](https://dearmamdani.nyc/take-action.html): petitions, hearings and how to reach your representatives
+
+## Elsewhere
+
+- [Newsletter on Substack](https://dearmamdani.substack.com)
+- [X: @dearmamdani](https://x.com/dearmamdani)
