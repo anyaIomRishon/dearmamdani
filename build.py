@@ -16,7 +16,7 @@ Run:  python3 build.py
   Files starting with "_" are skipped (content/letters/_template.html is the starting point for new letters).
 Set PREVIEW = False at launch to remove the preview banner and let search engines index the site.
 """
-import html, json, pathlib, re, datetime
+import html, json, pathlib, re, datetime, subprocess
 
 PREVIEW = False
 SITE = "Dear Mamdani"
@@ -27,7 +27,20 @@ ROOT = pathlib.Path(__file__).parent
 BASE = "https://dearmamdani.nyc/"
 AUTHOR = "Anya Levitov"
 X_HANDLE = "@dearmamdani"
-DEFAULT_IMAGE = "assets/photos/wordmark.png"
+DEFAULT_IMAGE = "assets/social/og-default.png"  # 1200x630 share card
+LOGO = "assets/photos/wordmark.png"
+PERSON = {"@type": "Person", "@id": "https://dearmamdani.nyc/about.html#anya", "name": "Anya Levitov",
+          "url": "https://dearmamdani.nyc/about.html", "jobTitle": "Founder, Dear Mamdani",
+          "description": "New York real estate professional for more than 20 years; writes Dear Mamdani.",
+          "sameAs": ["https://x.com/dearmamdani", "https://dearmamdani.substack.com", "https://wethemiddle.substack.com"]}
+
+def modified(path, fallback=None):
+    """Last commit date (YYYY-MM-DD) of a source file, for dateModified and sitemap lastmod."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        out = ""
+    return max(filter(None, [out, fallback]), default=None)
 # Visitor counting with GoatCounter (free, no cookies, no consent banner). Put the site code from
 # goatcounter.com here, e.g. "dearmamdani" for https://dearmamdani.goatcounter.com. Empty = off.
 GOATCOUNTER = ""
@@ -56,7 +69,7 @@ def json_ld(data):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 PUBLISHER = {"@type": "Organization", "name": SITE, "url": BASE,
-             "logo": {"@type": "ImageObject", "url": BASE + DEFAULT_IMAGE},
+             "logo": {"@type": "ImageObject", "url": BASE + LOGO},
              "sameAs": [SUBSTACK, "https://x.com/dearmamdani"]}
 
 def page(title, body, path, description="", extra_head="", scripts="", image="", og_type="website", ld=None):
@@ -72,7 +85,7 @@ def page(title, body, path, description="", extra_head="", scripts="", image="",
     url = BASE + ("" if path == "index.html" else path)
     desc = html.escape(description or TAGLINE)
     img = BASE + (image or DEFAULT_IMAGE)
-    card = "summary_large_image" if image else "summary"
+    card = "summary_large_image"
     seo = (f'<link rel="canonical" href="{url}">\n'
            f'<link rel="alternate" type="application/rss+xml" title="{SITE} letters" href="{BASE}feed.xml">\n'
            f'<meta property="og:site_name" content="{SITE}">\n<meta property="og:type" content="{og_type}">\n'
@@ -94,6 +107,9 @@ def page(title, body, path, description="", extra_head="", scripts="", image="",
 <meta name="description" content="{desc}">
 {seo}
 {robots}
+<link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1d2f9a">
 <link rel="stylesheet" href="{rel}assets/site.css">
 {extra_head}
 </head>
@@ -135,12 +151,19 @@ def build():
         iso = meta.get("date", "2026-01-01")
         extra = (f'<meta property="article:published_time" content="{iso}">\n<meta name="author" content="{AUTHOR}">')
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": meta.get("title", slug),
-              "description": meta.get("summary", ""), "datePublished": iso, "dateModified": iso,
+              "description": meta.get("summary", ""), "datePublished": iso, "dateModified": modified(f, iso),
               "url": f"{BASE}letters/{slug}.html", "mainEntityOfPage": f"{BASE}letters/{slug}.html",
               "image": BASE + (meta.get("image") or DEFAULT_IMAGE), "inLanguage": "en",
               "articleSection": meta.get("topics", ""), "keywords": meta.get("topics", ""),
               "about": [{"@type": "Place", "name": "New York City"}, {"@type": "Person", "name": "Zohran Mamdani"}],
-              "author": {"@type": "Person", "name": AUTHOR, "url": f"{BASE}about.html"}, "publisher": PUBLISHER}
+              "author": PERSON, "publisher": PUBLISHER}
+        crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": SITE, "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "Letters", "item": BASE + "letters/index.html"},
+            {"@type": "ListItem", "position": 3, "name": meta.get("title", slug), "item": f"{BASE}letters/{slug}.html"}]}
+        ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}, crumbs]}
+        meta["body"] = body
+        meta["modified"] = modified(f, iso)
         out = page(meta.get("title", slug), f'<article class="letter">{head}{body}{sign}</article>', f"letters/{slug}.html",
                    meta.get("summary", ""), extra_head=extra, image=meta.get("image", ""), og_type="article", ld=ld)
         (ROOT / "letters" / f"{slug}.html").write_text(out)
@@ -157,7 +180,12 @@ def build():
     else:
         listing = f'<div class="card empty"><h2>The first letter is on its way</h2><p>Subscribe to get it in your inbox the day it goes out.</p><a class="btn" href="{SUBSTACK}/subscribe">Subscribe</a></div>'
         latest_html = f'<p class="eyebrow">This week\'s letter</p><h2>The first letter is on its way</h2><p>Every week, one letter to the Mayor on one issue that shapes life in New York: what the problem is, what the data says, and what you can do about it.</p><a class="btn" href="{SUBSTACK}/subscribe">Get it by email</a>'
-    (ROOT / "letters" / "index.html").write_text(page("Letters", f'<p class="eyebrow">Letters</p><h1>Letters to the Mayor</h1><p class="lede">One letter a week, one issue at a time. Each one ends with what you can do.</p>{listing}', "letters/index.html"))
+    (ROOT / "letters" / "index.html").write_text(page("Letters", f'<p class="eyebrow">Letters</p><h1>Letters to the Mayor</h1><p class="lede">One letter a week, one issue at a time. Each one ends with what you can do.</p>{listing}', "letters/index.html",
+        "Every Dear Mamdani letter to NYC Mayor Zohran Mamdani: housing, schools, public safety, transit and small business, each with public data and what you can do.",
+        ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Letters to the Mayor", "url": BASE + "letters/index.html",
+            "isPartOf": {"@type": "WebSite", "name": SITE, "url": BASE},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "url": f'{BASE}letters/{m["slug"]}.html', "name": m.get("title", "")} for i, m in enumerate(letters)]}}))
 
     for f in sorted((ROOT / "content" / "pages").glob("*.html")):
         meta, body = meta_block(f.read_text())
@@ -172,15 +200,29 @@ def build():
                 dict(PUBLISHER, **{"@id": BASE + "#org", "description": meta.get("description", TAGLINE),
                                    "founder": {"@type": "Person", "name": AUTHOR}}),
                 {"@type": "WebSite", "name": SITE, "url": BASE, "publisher": {"@id": BASE + "#org"}, "inLanguage": "en"}]}
+        elif f.stem == "about":
+            ld = {"@context": "https://schema.org", "@graph": [
+                {"@type": "AboutPage", "name": meta.get("title", "About"), "url": BASE + name, "about": {"@id": PERSON["@id"]}},
+                dict(PERSON, worksFor=PUBLISHER)]}
+        elif f.stem == "scorecard":
+            ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "Dear Mamdani scorecard: how New York City is doing",
+                  "description": meta.get("description", "") or "Monthly measures of rents, jobs, public safety, transit, schools and lawsuit costs in New York City, from public data.",
+                  "url": BASE + name, "creator": PERSON, "publisher": PUBLISHER, "isAccessibleForFree": True,
+                  "spatialCoverage": {"@type": "Place", "name": "New York City"}, "dateModified": modified(ROOT / "data" / "scorecard.json"),
+                  "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASE + "data/scorecard.json"}]}
         (ROOT / name).write_text(page(meta.get("title", SITE), body, name, meta.get("description", ""), scripts=scripts, ld=ld))
 
     base = BASE
     newest = letters[0]["date"] if letters else datetime.date.today().isoformat()
-    urls = [("", newest)] + [(f.stem + ".html", None) for f in sorted((ROOT / "content" / "pages").glob("*.html")) if f.stem != "index"]
-    urls += [("letters/index.html", newest)] + [(f'letters/{m["slug"]}.html', m.get("date")) for m in letters]
+    urls = [("", newest)] + [(f.stem + ".html", modified(f)) for f in sorted((ROOT / "content" / "pages").glob("*.html")) if f.stem != "index"]
+    urls += [("letters/index.html", newest)] + [(f'letters/{m["slug"]}.html', m.get("modified") or m.get("date")) for m in letters]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{base}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls) + "</urlset>\n")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
+    # Welcome search engines and AI assistants alike; the letters are meant to be read and quoted.
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+            "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "CCBot", "DuckAssistBot", "Meta-ExternalAgent"]
+    (ROOT / "robots.txt").write_text("".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n"
+        f"Sitemap: {base}sitemap.xml\n")
 
     # RSS feed of letters, for feed readers and aggregators.
     def rfc822(d):
@@ -205,7 +247,32 @@ def build():
               f"- [About]({base}about.html): who runs the project, methods and corrections",
               f"- [Take action]({base}take-action.html): petitions, hearings and how to reach your representatives", "",
               "## Elsewhere", "", f"- [Newsletter on Substack]({SUBSTACK})", "- [X: @dearmamdani](https://x.com/dearmamdani)", ""]
+    i = lines.index("## About the project")
+    lines[i:i] = [f"Full text of every letter, with sources: {base}llms-full.txt", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines))
+
+    # llms-full.txt: every letter as plain text, so assistants can quote it accurately with its sources.
+    def plain(fragment):
+        t = re.sub(r"<a [^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>", lambda m: f"{m.group(2)} ({m.group(1)})", fragment, flags=re.S)
+        t = re.sub(r"<h2[^>]*>(.*?)</h2>", r"\n## \1\n", t, flags=re.S)
+        t = re.sub(r"<li[^>]*>", "- ", t)
+        t = re.sub(r"</(p|li|h3|blockquote|figcaption)>", "\n", t)
+        t = re.sub(r"<br\s*/?>", "\n", t)
+        t = html.unescape(re.sub(r"<[^>]+>", "", t))
+        return re.sub(r"\n{3,}", "\n\n", "\n".join(l.strip() for l in t.splitlines())).strip()
+    full = [f"# {SITE}: full text of letters", "", lines[2], "", f"Author: {AUTHOR}. Site: {base}. Quote freely with a link to the letter.", ""]
+    for m in letters:
+        full += ["", "---", "", f"# {m.get('title', '')}", "", f"URL: {base}letters/{m['slug']}.html",
+                 f"Published: {m.get('date', '')}. Topics: {m.get('topics', '')}.", f"Summary: {m.get('summary', '')}", "", plain(m["body"])]
+    (ROOT / "llms-full.txt").write_text("\n".join(full) + "\n")
+
+    # 404 page (GitHub Pages serves 404.html for missing URLs).
+    nf = page("Page not found", '<p class="eyebrow">404</p><h1>That page isn\'t here</h1><p class="lede">It may have moved. '
+              'Start from the <a href="/letters/index.html">letters</a> or the <a href="/">home page</a>.</p>', "404.html", "Page not found.")
+    (ROOT / "404.html").write_text(re.sub(r'<link rel="canonical"[^>]*>\n', "", nf).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
+                                     .replace('href="index.html"', 'href="/index.html"').replace('href="assets/', 'href="/assets/')
+                                     .replace('href="agenda', 'href="/agenda').replace('href="letters/', 'href="/letters/').replace('href="scorecard', 'href="/scorecard')
+                                     .replace('href="take-action', 'href="/take-action').replace('href="get-in-touch', 'href="/get-in-touch').replace('href="about', 'href="/about'))
     print("built", len(letters), "letters")
 
 if __name__ == "__main__":
