@@ -10,18 +10,18 @@ Author: Anya Levitov. Site: https://dearmamdani.nyc/. Quote freely with a link t
 # You took out the worst part. Now write rules a small business can follow.
 
 URL: https://dearmamdani.nyc/letters/delivery-protection-act-amended.html
-Published: 2026-12-15. Topics: Jobs, Small business.
+Published: 2026-12-11. Topics: Jobs, Small business.
 Summary: The amended Delivery Protection Act lets local delivery companies keep working for Amazon, if they are "genuinely independent." Nobody has said what that means, and Amazon's warehouse licenses ride on it. Vague rules will close these companies anyway.
 
 Dear Mayor Mamdani,
 
-Last week you and Speaker Menin agreed to change the Delivery Protection Act, Intro 518, before the City Council votes on it on December 17. The worst part is gone. Amazon no longer has to put every driver on its own payroll, and the more than 40 local companies that deliver its packages in New York, with more than 5,000 employees, are allowed to keep working. Credit where it's due: you and the Council listened.
+This week you and Speaker Menin agreed to change the Delivery Protection Act, Intro 518, before the City Council votes on it on December 17. The worst part is gone. Amazon no longer has to put every driver on its own payroll, and the more than 40 local companies that deliver its packages in New York, with more than 5,000 employees, are allowed to keep working. Credit where it's due: you and the Council listened.
 
 But the amended bill replaces one problem with another. It lets these companies survive on paper and gives Amazon every reason to drop them anyway.
 
 ## A license with no rulebook
 
-Under the amended bill, Amazon can keep using local delivery companies only if they operate with "genuine independence." Amazon may not issue directives to their employees, prescribe their routes, or decide who is hired, fired or disciplined. And the bill makes the Department of Consumer and Worker Protection the licensing authority for every last-mile warehouse that delivers to New Yorkers.
+Under the amended bill, Amazon can keep using local delivery companies only if they operate with "genuine independence." Amazon may not issue directives to their employees, prescribe their routes, or decide who is hired, fired or disciplined. And the bill makes the Department of Consumer and Worker Protection the licensing authority for the last-mile warehouses that deliver packages to New Yorkers.
 
 The rules on contractor independence already exist. New York courts, the State Labor Department's unemployment insurance audits and federal labor law all decide whether a contractor is truly independent or a disguised employee. Repeating them in a city license does nothing new for the drivers. What it adds is a new enforcer, a city agency, and a new penalty: the license.
 
@@ -29,7 +29,7 @@ And nobody has said what the city will look for. Every client gives its contract
 
 ## Amazon will do the math
 
-When the standard is unclear and the penalty is losing the license for a whole warehouse, a company does not test the line. It stays far away from it. The bill gives Amazon four options:
+When the standard is unclear and a warehouse license is at stake, a company does not test the line. It stays far away from it. The bill gives Amazon four options:
 
 - Hire every driver directly: the costly route the Council just backed away from.
 
