@@ -275,5 +275,19 @@ def build():
                                      .replace('href="take-action', 'href="/take-action').replace('href="get-in-touch', 'href="/get-in-touch').replace('href="about', 'href="/about'))
     print("built", len(letters), "letters")
 
+INDEXNOW_KEY = "23bca04f6a12bfe6c9d5e24c918b9c9b"
+
+def indexnow():
+    """Ping IndexNow (Bing, Yandex, Seznam, Naver) with every URL in the sitemap. Run after the site is live."""
+    import urllib.request
+    urls = re.findall(r"<loc>([^<]+)</loc>", (ROOT / "sitemap.xml").read_text())
+    data = json.dumps({"host": "dearmamdani.nyc", "key": INDEXNOW_KEY, "keyLocation": f"{BASE}{INDEXNOW_KEY}.txt", "urlList": urls}).encode()
+    req = urllib.request.Request("https://api.indexnow.org/indexnow", data=data, headers={"Content-Type": "application/json; charset=utf-8"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        print("IndexNow:", r.status, len(urls), "URLs")
+
 if __name__ == "__main__":
+    import sys
     build()
+    if "--indexnow" in sys.argv:
+        indexnow()
