@@ -7,6 +7,87 @@ Author: Anya Levitov. Site: https://dearmamdani.nyc/. Quote freely with a link t
 
 ---
 
+# You took out the worst part. Now write rules a small business can follow.
+
+URL: https://dearmamdani.nyc/letters/delivery-protection-act-amended.html
+Published: 2026-12-15. Topics: Jobs, Small business.
+Summary: The amended Delivery Protection Act lets local delivery companies keep working for Amazon, if they are "genuinely independent." Nobody has said what that means, and Amazon's warehouse licenses ride on it. Vague rules will close these companies anyway.
+
+Dear Mayor Mamdani,
+
+Last week you and Speaker Menin agreed to change the Delivery Protection Act, Intro 518, before the City Council votes on it on December 17. The worst part is gone. Amazon no longer has to put every driver on its own payroll, and the more than 40 local companies that deliver its packages in New York, with more than 5,000 employees, are allowed to keep working. Credit where it's due: you and the Council listened.
+
+But the amended bill replaces one problem with another. It lets these companies survive on paper and gives Amazon every reason to drop them anyway.
+
+## A license with no rulebook
+
+Under the amended bill, Amazon can keep using local delivery companies only if they operate with "genuine independence." Amazon may not issue directives to their employees, prescribe their routes, or decide who is hired, fired or disciplined. And the bill makes the Department of Consumer and Worker Protection the licensing authority for every last-mile warehouse that delivers to New Yorkers.
+
+The rules on contractor independence already exist. New York courts, the State Labor Department's unemployment insurance audits and federal labor law all decide whether a contractor is truly independent or a disguised employee. Repeating them in a city license does nothing new for the drivers. What it adds is a new enforcer, a city agency, and a new penalty: the license.
+
+And nobody has said what the city will look for. Every client gives its contractors directions. Is a delivery deadline a "directive"? Is a routing app that sorts packages by street a "prescribed route"? What about a rule on how to load a van safely, a uniform, a weekly performance scorecard? Each of these is standard in last-mile delivery. Under this bill, any one of them could be read as control.
+
+## Amazon will do the math
+
+When the standard is unclear and the penalty is losing the license for a whole warehouse, a company does not test the line. It stays far away from it. The bill gives Amazon four options:
+
+- Hire every driver directly: the costly route the Council just backed away from.
+
+- Hand packages to UPS or FedEx, which the bill covers too.
+
+- Use Amazon Flex, individuals in their own cars. In a city where one parking ticket can wipe out a day's pay, that works on paper only.
+
+- Keep the local companies, and hope the city agrees they are independent.
+
+If the rules stay vague, the safest choice is to stop using the local companies. Then the amendment saves them only on paper. The jobs go, the companies close, and New Yorkers pay more or wait longer for their packages.
+
+We have seen how this goes. After the city's minimum pay rule for restaurant delivery apps, the number of workers on the apps fell from 106,931 to 69,806, a drop of 35%, and customers started paying a "regulatory response fee." I wrote about it in my first letter on this bill (delivery-protection-act.html). Protections on paper are not protections.
+
+## Safety is about streets, not paychecks
+
+The Council cites a Comptroller report that truck crashes rose sharply near new last-mile warehouses. That is a real problem, and the city has real tools for it: loading zones, truck routes and traffic enforcement. Whether a driver's paycheck comes from Amazon or from a company in Red Hook changes none of it.
+
+## What I'm asking you to do
+
+- Before the vote, have the Department of Consumer and Worker Protection publish the rules: a plain list of what Amazon may and may not do with an independent delivery company, including deadlines, routing software, safety standards, uniforms and performance reviews.
+
+- Use the tests that already exist. Tie "genuine independence" to state and federal law, not to a new city standard.
+
+- Give every company notice and a chance to fix a problem before any license is suspended, and an independent hearing before the city's administrative court, OATH.
+
+- Count the results. A year after the law takes effect, publish how many local delivery companies and jobs remain, and what deliveries cost New Yorkers. If those numbers fall, bring the bill back.
+
+You took out the worst part. Now make sure the small businesses you meant to save can tell whether they are following the law.
+
+Sincerely,
+Anya Levitov
+
+## What you can do
+
+- Before December 17, call or email your Council member (https://council.nyc.gov/districts/). Ask them to require published enforcement rules before they vote on Intro 518.
+
+- Own or work for a local delivery company? Tell us what the amended bill would mean for you. (../get-in-touch.html)
+
+- Endorse the Dear Mamdani agenda. (../agenda.html)
+
+## Sources
+
+- NYC Council: Council to vote on Delivery Protection Act next week (December 10, 2026) (https://council.nyc.gov/press/2026/12/10/3422/)
+
+- Quartz: NYC Council to vote Dec. 17 on amended Amazon delivery bill (https://qz.com/nyc-council-vote-amazon-delivery-protection-act-121026)
+
+- CNBC: Mamdani-backed Amazon delivery bill faces vote next week (https://www.cnbc.com/2026/12/10/amazon-nyc-delivery-protection-act-vote.html)
+
+- Gothamist: NYC Council advances bill to regulate Amazon drivers (https://gothamist.com/news/nyc-council-advances-bill-to-regulate-amazon-drivers-bruising-opposition-campaign)
+
+- Intro 518-2026: bill summary (licensing by the Department of Consumer and Worker Protection) (https://intro.nyc/0518-2026)
+
+- NYC DCWP: Delivery worker minimum pay rate update (October 2026) (https://www.nyc.gov/assets/dca/downloads/pdf/media/NYC-Delivery-Workers-MPR-Update-October-2026.pdf)
+
+- Amazon: Testimony on the Delivery Protection Act (April 2026) (https://www.aboutamazon.com/news/policy-news-views/amazon-testimony-delivery-protection-act-new-york-city)
+
+---
+
 # Focus on safety, stop waging class war
 
 URL: https://dearmamdani.nyc/letters/focus-on-safety.html
@@ -275,6 +356,8 @@ Anya Levitov
 URL: https://dearmamdani.nyc/letters/delivery-protection-act.html
 Published: 2026-11-20. Topics: Jobs, Small business.
 Summary: The Delivery Protection Act is sold as a fight against Amazon. Amazon will be fine. Its local delivery contractors will close, fewer people will get to work, and New Yorkers will pay the bill. We know because it already happened.
+
+Update, December 11, 2026: The Council amended Intro 518 before its December 17 vote. Amazon no longer has to hire every driver directly, and local delivery companies may keep working for it if they operate with "genuine independence." Read my letter on the amended bill. (delivery-protection-act-amended.html) The data below on the city's delivery pay rules still stands.
 
 Dear Mayor Mamdani,
 
