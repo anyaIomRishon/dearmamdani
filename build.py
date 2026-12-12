@@ -70,7 +70,7 @@ def json_ld(data):
 
 PUBLISHER = {"@type": "Organization", "name": SITE, "url": BASE,
              "logo": {"@type": "ImageObject", "url": BASE + LOGO},
-             "sameAs": [SUBSTACK, "https://x.com/dearmamdani"]}
+             "sameAs": [SUBSTACK, "https://x.com/dearmamdani", "https://www.facebook.com/dearmamdani", "https://www.instagram.com/dearmamdani/"]}
 
 def page(title, body, path, description="", extra_head="", scripts="", image="", og_type="website", ld=None):
     body = page_head(body)
@@ -124,7 +124,7 @@ def page(title, body, path, description="", extra_head="", scripts="", image="",
 </div></main>
 <footer class="site-foot"><div class="wrap">
   <span>© {year} {SITE}, an independent citizens\u2019 project. Not affiliated with Mayor Mamdani, his campaign or City Hall. Data from public sources, cited on every figure.</span>
-  <span><a href="{rel}about.html#corrections">Corrections</a> · <a href="{SUBSTACK}">Dear Mamdani on Substack</a> · Also by Anya: <a href="{PERSONAL}">We, the Middle</a></span>
+  <span><a href="{rel}about.html#corrections">Corrections</a> · <a href="{SUBSTACK}">Dear Mamdani on Substack</a> · Follow on <a href="https://x.com/dearmamdani">X</a>, <a href="https://www.facebook.com/dearmamdani">Facebook</a> and <a href="https://www.instagram.com/dearmamdani/">Instagram</a> · Also by Anya: <a href="{PERSONAL}">We, the Middle</a></span>
 </div></footer>
 {scripts.replace("{rel}", rel)}
 </body>
@@ -246,7 +246,7 @@ def build():
               f"- [Scorecard]({base}scorecard.html): monthly measures of rents, jobs, safety, transit, schools and lawsuit costs; data in {base}data/scorecard.json",
               f"- [About]({base}about.html): who runs the project, methods and corrections",
               f"- [Take action]({base}take-action.html): petitions, hearings and how to reach your representatives", "",
-              "## Elsewhere", "", f"- [Newsletter on Substack]({SUBSTACK})", "- [X: @dearmamdani](https://x.com/dearmamdani)", ""]
+              "## Elsewhere", "", f"- [Newsletter on Substack]({SUBSTACK})", "- [X: @dearmamdani](https://x.com/dearmamdani)", "- [Facebook: facebook.com/dearmamdani](https://www.facebook.com/dearmamdani)", "- [Instagram: @dearmamdani](https://www.instagram.com/dearmamdani/)", ""]
     i = lines.index("## About the project")
     lines[i:i] = [f"Full text of every letter, with sources: {base}llms-full.txt", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines))
