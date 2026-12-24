@@ -1,9 +1,85 @@
 # Dear Mamdani: full text of letters
 
-> Independent, data-driven letters to New York City Mayor Zohran Mamdani, written by Anya Levitov, grading City Hall on housing, schools, public safety and transit, plus a monthly scorecard built from public data. Not affiliated with the Mayor, his campaign or City Hall. Every figure cites its public source.
+> Independent, data-driven letters to New York City Mayor Zohran Mamdani, written by New Yorkers for Safety and Prosperity, grading City Hall on housing, schools, public safety and transit, plus a monthly scorecard built from public data. Not affiliated with the Mayor, his campaign or City Hall. Every figure cites its public source.
 
-Author: Anya Levitov. Site: https://dearmamdani.nyc/. Quote freely with a link to the letter.
+Author: New Yorkers for Safety and Prosperity. Site: https://dearmamdani.nyc/. Quote freely with a link to the letter.
 
+
+---
+
+# Nurse, Cabán, and Hanif are focused on 0.006% of housing stock
+
+URL: https://dearmamdani.nyc/letters/intro-1217-brownstones.html
+Published: 2026-12-23. Topics: Housing.
+Summary: Intro 1217 would ban turning brownstones into family homes. It would not create a single apartment.
+
+Council Members Sandy Nurse, Tiffany Cabán and Shahana Hanif want to stop New Yorkers from buying a run-down townhouse divided into small apartments and turning it into a family home. Their bill, Intro 1217 (https://intro.nyc/1217-2026), would ban converting any building with three or more apartments into a single-family house. It would also ban merging more than two apartments into one.
+
+How big is the problem? Since 2010, 673 buildings and 2,497 apartments have been converted. That is about 150 apartments a year, out of 2.35 million rentals: 0.006% of the rental stock per year.
+
+## Conversions are expensive, and they happen only where homes are already expensive
+
+- Almost all of them are in Brooklyn and Manhattan, about 97%.
+
+- Since 2010, the top neighborhoods are Carroll Gardens and Cobble Hill (about 160), the West Village (113), the Upper West Side (about 120), Park Slope (about 90), Carnegie Hill (63) and Brooklyn Heights (about 60).
+
+- About three-quarters started as three- to five-apartment rowhouses.
+
+- The typical renovation costs about $435,000 before the purchase price.
+
+For a family, a townhouse conversion is an alternative to an expensive co-op or condo, or to moving to the suburbs. Banning it gives them another reason to move out of the city or the state, taking their taxes, their spending and their support for local schools with them.
+
+## Cheap political capital
+
+This is another “chase the rich out of the city” measure: class war as cheap political capital. It adds zero new homes. It does nothing for the 26,000 rent-stabilized apartments sitting empty and off the market, where state rules let owners recover at most $30,000 of a renovation that can cost more than $100,000. And it does nothing to build the new, integrated housing the city needs:
+
+- In 2021–2023, about 30,000 homes a year were built while 275,000 new households arrived.
+
+- Under 485-x, only 9 of 172 proposed buildings reached 100 units.
+
+Fix that. Leave the brownstones alone.
+
+## What we’re asking the Mayor to do
+
+- Say publicly that you oppose Intro 1217, and veto it if it passes.
+
+- Ask Albany to replace 485-x with a program that gets large mixed-income rental buildings built again.
+
+- Push the state to let owners recover the full cost of renovating vacant rent-stabilized apartments, so the 26,000 sitting empty come back on the market.
+
+Sincerely,
+New Yorkers for Safety and Prosperity
+
+## What you can do
+
+- Ask your Council Member to oppose Intro 1217. Find your Council Member (https://council.nyc.gov/districts/). A short email or call with your address is enough:
+I’m a constituent in [neighborhood]. Please oppose Intro 1217. It targets about 150 apartments a year, 0.006% of the city’s rentals, and builds no new homes. It pushes families who want to stay in New York to the suburbs. Focus on making new housing possible instead.
+
+- If you live in Park Slope, Carroll Gardens or Cobble Hill, you are likely in Council Member Hanif’s district, where more of these conversions happen than anywhere else in the city. Ask her to withdraw her co-sponsorship.
+
+- Testify if the Committee on Housing and Buildings schedules a hearing. See the hearing calendar (https://legistar.council.nyc.gov/Calendar.aspx).
+
+- Share this letter with neighbors who own or hope to buy a brownstone.
+
+## Sources
+
+- NYC Council: Intro 1217-2026 (https://intro.nyc/1217-2026)
+
+- Bushwick Daily: 673 buildings and 2,497 apartments converted since 2010 (https://bushwickdaily.com/bars/sandy-nurse-moves-to-ban-ultra-rich-megamansion-conversions-after-new-york-city-loses-2497-apartments/)
+
+- NYC Department of Buildings: job application filings, 2010–2019 (https://data.cityofnewyork.us/d/ic3t-wcy2) and DOB NOW filings, 2019–2026 (https://data.cityofnewyork.us/d/w9ak-ipjd) (Dear Mamdani analysis: conversions of 3+ unit buildings to one family, permitted or completed)
+
+- HPD: 2023 New York City Housing and Vacancy Survey, initial findings (https://www.nyc.gov/site/hpd/news/007-24/new-york-city-s-vacancy-rate-reaches-historic-low-1-4-percent-demanding-urgent-action-new-affordable-housing)
+
+- Rent Guidelines Board: 2023 NYCHVS selected findings (26,310 vacant, unavailable rent-stabilized units) (https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2019/08/appendixz.pdf)
+
+- City Limits: 2024 state housing deal raises the renovation cap to $30,000 (https://citylimits.org/nys-housing-deal-is-here-what-does-it-mean-for-tenant-stability/)
+
+- Forbes: renovating a vacant stabilized apartment costs $100,000 to $150,000 (https://www.forbes.com/sites/shimonshkury/2024/05/02/new-housing-policy-could-trigger-development-boom-in-new-york-city/)
+
+- Dear Mamdani: Restore 421-a and build an integrated city (485-x results) (restore-421a.html)
+
+- The Real Deal: Bill to ban combining of units looks like a long shot (https://therealdeal.com/policy-pro/new-york/2026/12/bill-to-ban-combining-units-looks-like-long-shot/)
 
 ---
 
@@ -60,7 +136,7 @@ Coney Island Houses, Throggs Neck Addition and Isaacs Houses have already voted 
 - Price the alternative. For every NYCHA campus with unused development rights, compare renovation with rebuilding and adding mixed-income housing, and publish both before residents vote.
 
 Sincerely,
-Anya Levitov
+New Yorkers for Safety and Prosperity
 
 ## What you can do
 
@@ -139,7 +215,7 @@ For younger offenders, accountability barely exists. In the first year of Raise 
 Falling crime rates around the country and record-low shootings prove it’s possible to make violence rare when leaders decide to. You need to make sure every New Yorker can come home safely.
 
 Respectfully,
-Anya Levitov
+New Yorkers for Safety and Prosperity
 
 ## What you can do
 
@@ -214,8 +290,7 @@ Compared to other rental regulations in NYC, Good Cause Eviction is cumbersome b
 Tenants were promised protection from large corporate landlords. Right now, large corporate landlords are mostly exempt.
 
 Respectfully,
-Anya Levitov
-Licensed Real Estate Broker, Verus Real Estate
+New Yorkers for Safety and Prosperity
 
 ## What you can do
 
@@ -317,7 +392,7 @@ Scrapping the test will not bring any of these children back. It will only hide 
 - Keep the SHSAT. It is the one measure honest enough to show us where we are failing.
 
 Sincerely,
-Anya Levitov
+New Yorkers for Safety and Prosperity
 
 ## What you can do
 
@@ -434,7 +509,7 @@ Calling it "greed" doesn't change the facts. Stop increasing the cost of our liv
 - Most importantly, stop repeating the slogans and look at what you are actually promoting.
 
 Sincerely,
-Anya Levitov
+New Yorkers for Safety and Prosperity
 
 ## What you can do
 
@@ -517,7 +592,7 @@ Owners and tenants need support. Instead, you are adding to the regulatory burde
 The tenants in these buildings need working boilers, not a new owner who can't afford to buy one.
 
 Sincerely,
-Anya Levitov
+New Yorkers for Safety and Prosperity
 
 ## What you can do
 
@@ -565,7 +640,7 @@ So here is the hypocrisy: when horses collapse, it's a crisis that ends an indus
 
 If the horses deserve better, so do the people. Renew Waymo's permit, back state legislation for safe autonomous service, and stop treating a dangerous job as something worth preserving.
 
-Anya Levitov
+New Yorkers for Safety and Prosperity
 New York, NY
 
 ## What you can do
@@ -629,7 +704,7 @@ One thing must change. Under the old program, the market-rate apartments were re
 New York has built its way out of housing shortages before, and it built integrated neighborhoods when it did. Let's do it again.
 
 Sincerely,
-Anya Levitov
+New Yorkers for Safety and Prosperity
 
 ## What you can do
 
@@ -698,7 +773,7 @@ You asked Albany to keep control of the city’s schools, and in May it gave you
 Every New York family deserves the truth about how their child is doing, in time to help. Grade the work.
 
 Sincerely,
-Anya Levitov
+New Yorkers for Safety and Prosperity
 
 ## What you can do
 
@@ -791,7 +866,7 @@ Please use your mayoral control to improve school performance in five simple ste
 The SHSAT is a thermometer. Breaking it because we dislike the reading will not cure the fever. The children who pay the price are the very children the Council says it wants to protect.
 
 Sincerely,
-Anya Levitov
+New Yorkers for Safety and Prosperity
 
 ## What you can do
 

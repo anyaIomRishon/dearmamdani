@@ -1,9 +1,10 @@
 # Dear Mamdani
 
-> Independent, data-driven letters to New York City Mayor Zohran Mamdani, written by Anya Levitov, grading City Hall on housing, schools, public safety and transit, plus a monthly scorecard built from public data. Not affiliated with the Mayor, his campaign or City Hall. Every figure cites its public source.
+> Independent, data-driven letters to New York City Mayor Zohran Mamdani, written by New Yorkers for Safety and Prosperity, grading City Hall on housing, schools, public safety and transit, plus a monthly scorecard built from public data. Not affiliated with the Mayor, his campaign or City Hall. Every figure cites its public source.
 
 ## Letters (newest first)
 
+- [Nurse, Cabán, and Hanif are focused on 0.006% of housing stock](https://dearmamdani.nyc/letters/intro-1217-brownstones.html) (2026-12-23; Housing): Intro 1217 would ban turning brownstones into family homes. It would not create a single apartment.
 - [Waste, or worse? NYCHA $529,000 per apartment renovation adding 0 new units](https://dearmamdani.nyc/letters/nostrand-houses.html) (2026-12-19; Housing, NYCHA): The city is spending $607 million to renovate 1,148 apartments at Nostrand Houses: $529,000 each, more than nearly every co-op sold in Sheepshead Bay this year. The same land could have held twice the homes, with shops, services and mixed-income neighbors.
 - [Focus on safety, stop waging class war](https://dearmamdani.nyc/letters/focus-on-safety.html) (2026-12-08; Safety): Jacky Liang was beaten to death on the D train by three teenagers. More than half of New Yorkers arraigned on violent felonies already had an open case or a prior conviction, and more of them are walking out without bail.
 - [Good Cause Eviction isn't working as intended](https://dearmamdani.nyc/letters/good-cause-condo-loophole.html) (2026-12-02; Housing): Good Cause Eviction was sold as protection from big landlords. Many of the city's largest are exempt, because their rental towers are legally condos.

@@ -22,17 +22,16 @@ PREVIEW = False
 SITE = "Dear Mamdani"
 TAGLINE = "Weekly letters and a monthly scorecard from New Yorkers"
 SUBSTACK = "https://dearmamdani.substack.com"
-PERSONAL = "https://wethemiddle.substack.com"
 ROOT = pathlib.Path(__file__).parent
 BASE = "https://dearmamdani.nyc/"
-AUTHOR = "Anya Levitov"
+AUTHOR = "New Yorkers for Safety and Prosperity"
 X_HANDLE = "@dearmamdani"
 DEFAULT_IMAGE = "assets/social/og-default.png"  # 1200x630 share card
 LOGO = "assets/photos/wordmark.png"
-PERSON = {"@type": "Person", "@id": "https://dearmamdani.nyc/about.html#anya", "name": "Anya Levitov",
-          "url": "https://dearmamdani.nyc/about.html", "jobTitle": "Founder, Dear Mamdani",
-          "description": "New York real estate professional for more than 20 years; writes Dear Mamdani.",
-          "sameAs": ["https://x.com/dearmamdani", "https://dearmamdani.substack.com", "https://wethemiddle.substack.com"]}
+PERSON = {"@type": "Organization", "@id": "https://dearmamdani.nyc/about.html#authors", "name": AUTHOR,
+          "url": "https://dearmamdani.nyc/about.html",
+          "description": "New Yorkers who write Dear Mamdani, independent data-driven letters to the Mayor of New York City.",
+          "sameAs": ["https://x.com/dearmamdani", "https://dearmamdani.substack.com"]}
 
 def modified(path, fallback=None):
     """Last commit date (YYYY-MM-DD) of a source file, for dateModified and sitemap lastmod."""
@@ -124,7 +123,7 @@ def page(title, body, path, description="", extra_head="", scripts="", image="",
 </div></main>
 <footer class="site-foot"><div class="wrap">
   <span>© {year} {SITE}, an independent citizens\u2019 project. Not affiliated with Mayor Mamdani, his campaign or City Hall. Data from public sources, cited on every figure.</span>
-  <span><a href="{rel}about.html#corrections">Corrections</a> · <a href="{SUBSTACK}">Dear Mamdani on Substack</a> · Follow on <a href="https://x.com/dearmamdani">X</a>, <a href="https://www.facebook.com/dearmamdani">Facebook</a> and <a href="https://www.instagram.com/dearmamdani/">Instagram</a> · Also by Anya: <a href="{PERSONAL}">We, the Middle</a></span>
+  <span><a href="{rel}about.html#corrections">Corrections</a> · <a href="{SUBSTACK}">Dear Mamdani on Substack</a> · Follow on <a href="https://x.com/dearmamdani">X</a>, <a href="https://www.facebook.com/dearmamdani">Facebook</a> and <a href="https://www.instagram.com/dearmamdani/">Instagram</a></span>
 </div></footer>
 {scripts.replace("{rel}", rel)}
 </body>
@@ -197,13 +196,12 @@ def build():
         ld = None
         if f.stem == "index":
             ld = {"@context": "https://schema.org", "@graph": [
-                dict(PUBLISHER, **{"@id": BASE + "#org", "description": meta.get("description", TAGLINE),
-                                   "founder": {"@type": "Person", "name": AUTHOR}}),
+                dict(PUBLISHER, **{"@id": BASE + "#org", "description": meta.get("description", TAGLINE)}),
                 {"@type": "WebSite", "name": SITE, "url": BASE, "publisher": {"@id": BASE + "#org"}, "inLanguage": "en"}]}
         elif f.stem == "about":
             ld = {"@context": "https://schema.org", "@graph": [
                 {"@type": "AboutPage", "name": meta.get("title", "About"), "url": BASE + name, "about": {"@id": PERSON["@id"]}},
-                dict(PERSON, worksFor=PUBLISHER)]}
+                PERSON]}
         elif f.stem == "scorecard":
             ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "Dear Mamdani scorecard: how New York City is doing",
                   "description": meta.get("description", "") or "Monthly measures of rents, jobs, public safety, transit, schools and lawsuit costs in New York City, from public data.",
